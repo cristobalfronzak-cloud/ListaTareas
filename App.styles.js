@@ -19,6 +19,100 @@ export const styles = StyleSheet.create({
     color: '#0F172A',
     letterSpacing: -0.5,
   },
+  accountHeader: {
+    alignItems: 'flex-end',
+    gap: 6,
+  },
+  accountEmail: {
+    maxWidth: 170,
+    color: '#64748B',
+    fontSize: 10,
+  },
+  logoutButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    backgroundColor: '#FFFFFF',
+  },
+  logoutButtonText: {
+    color: '#334155',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  authScreen: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  authScrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  authCard: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 18,
+    padding: 20,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3,
+  },
+  authTitle: {
+    color: '#0F172A',
+    fontSize: 24,
+    fontWeight: '800',
+    marginBottom: 5,
+  },
+  authSubtitle: {
+    color: '#64748B',
+    fontSize: 13,
+    lineHeight: 19,
+    marginBottom: 18,
+  },
+  authInput: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    color: '#0F172A',
+    fontSize: 14,
+    marginBottom: 12,
+  },
+  authSubmitButton: {
+    minHeight: 46,
+    backgroundColor: '#2563EB',
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 4,
+  },
+  authSubmitText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  authModeButton: {
+    alignItems: 'center',
+    paddingVertical: 13,
+  },
+  authModeText: {
+    color: '#2563EB',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  authLocalHint: {
+    color: '#94A3B8',
+    textAlign: 'center',
+    fontSize: 10,
+  },
   badge: {
     backgroundColor: '#F1F5F9',
     paddingHorizontal: 12,
@@ -29,6 +123,84 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: '#475569',
+  },
+  loadingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 10,
+  },
+  loadingText: {
+    color: '#475569',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  notice: {
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 9,
+    marginBottom: 10,
+    borderWidth: 1,
+  },
+  noticeError: {
+    backgroundColor: '#FEF2F2',
+    borderColor: '#FECACA',
+  },
+  noticeWarning: {
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
+  },
+  noticeSuccess: {
+    backgroundColor: '#F0FDF4',
+    borderColor: '#BBF7D0',
+  },
+  noticeText: {
+    color: '#334155',
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  importButton: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#2563EB',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    marginBottom: 8,
+  },
+  importButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  syncPanel: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    marginBottom: 10,
+  },
+  syncPanelTitle: {
+    color: '#334155',
+    fontSize: 11,
+    fontWeight: '800',
+    marginBottom: 3,
+  },
+  syncPanelText: {
+    color: '#475569',
+    fontSize: 11,
+    lineHeight: 16,
+  },
+  syncPanelError: {
+    color: '#B91C1C',
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 4,
   },
 
   formContainer: {
@@ -158,6 +330,15 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 4,
   },
+  locationHint: {
+    color: '#64748B',
+    fontSize: 11,
+    marginTop: 8,
+    lineHeight: 16,
+  },
+  buttonDisabled: {
+    opacity: 0.55,
+  },
 
   buttonAgregar: {
     backgroundColor: '#2563EB',
@@ -284,6 +465,17 @@ export const styles = StyleSheet.create({
     marginTop: 2,
     lineHeight: 18,
   },
+  taskIndicators: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 5,
+    flexWrap: 'wrap',
+  },
+  taskIndicator: {
+    color: '#64748B',
+    fontSize: 10,
+    fontWeight: '600',
+  },
 
   prioridadBadge: {
     paddingHorizontal: 8,
@@ -401,6 +593,21 @@ export const styles = StyleSheet.create({
     color: '#334155',
     lineHeight: 22,
     marginBottom: 20,
+  },
+  detailMetadata: {
+    gap: 6,
+    marginBottom: 16,
+  },
+  detailMetaText: {
+    color: '#475569',
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  detailMetaWarning: {
+    color: '#B45309',
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: 6,
   },
   modalPhoto: {
     width: '100%',

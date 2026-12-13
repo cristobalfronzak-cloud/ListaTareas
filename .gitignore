@@ -6,8 +6,15 @@ node_modules/
 # Expo
 .expo/
 dist/
+coverage/
 web-build/
 expo-env.d.ts
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+Thumbs.db
 
 # Native
 .kotlin/
@@ -30,8 +37,10 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# secrets and local environment files
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo

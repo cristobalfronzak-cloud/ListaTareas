@@ -14,7 +14,15 @@
           "cameraPermission": "La app necesita usar la cámara para tomar fotos para tus tareas.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "La ubicación se usa opcionalmente para asociar coordenadas a las tareas que creas."
+        }
+      ],
+      "expo-secure-store"
     ],
     "ios": {
       "supportsTablet": true

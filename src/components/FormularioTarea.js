@@ -17,6 +17,7 @@ export default function FormularioTarea({
   guardarTarea,
   editandoId,
   cancelarEdicion,
+  ocupado,
 }) {
   return (
     <View style={styles.formContainer}>
@@ -28,6 +29,7 @@ export default function FormularioTarea({
           placeholderTextColor="#94A3B8"
           value={titulo}
           onChangeText={setTitulo}
+          editable={!ocupado}
         />
       </View>
 
@@ -40,6 +42,7 @@ export default function FormularioTarea({
           value={descripcion}
           onChangeText={setDescripcion}
           multiline
+          editable={!ocupado}
         />
       </View>
 
@@ -61,6 +64,7 @@ export default function FormularioTarea({
                 style={[styles.prioridadOption, selectedStyle]}
                 onPress={() => setPrioridad(opcion)}
                 activeOpacity={0.7}
+                disabled={ocupado}
               >
                 <View style={[styles.radioOuter, selected && { borderColor: '#1E293B' }]}>
                   {selected && <View style={styles.radioInner} />}
@@ -81,6 +85,7 @@ export default function FormularioTarea({
             style={styles.photoActionButton}
             onPress={tomarFotografia}
             activeOpacity={0.7}
+            disabled={ocupado}
           >
             <Text style={styles.photoActionText}>Tomar foto</Text>
           </TouchableOpacity>
@@ -88,6 +93,7 @@ export default function FormularioTarea({
             style={styles.photoActionButton}
             onPress={elegirFotografia}
             activeOpacity={0.7}
+            disabled={ocupado}
           >
             <Text style={styles.photoActionText}>Elegir de galería</Text>
           </TouchableOpacity>
@@ -95,17 +101,25 @@ export default function FormularioTarea({
         {fotoUri && (
           <View style={styles.photoPreviewRow}>
             <Image source={{ uri: fotoUri }} style={styles.photoThumbnail} />
-            <TouchableOpacity onPress={quitarFotografia} activeOpacity={0.7}>
+            <TouchableOpacity onPress={quitarFotografia} activeOpacity={0.7} disabled={ocupado}>
               <Text style={styles.removePhotoText}>Quitar foto</Text>
             </TouchableOpacity>
           </View>
         )}
+        <Text style={styles.locationHint}>
+          📍 La ubicación se guardará al crear la tarea si concedes el permiso.
+        </Text>
       </View>
 
       <TouchableOpacity
-        style={[styles.buttonAgregar, editandoId && styles.buttonEditarModo]}
+        style={[
+          styles.buttonAgregar,
+          editandoId && styles.buttonEditarModo,
+          ocupado && styles.buttonDisabled,
+        ]}
         onPress={guardarTarea}
         activeOpacity={0.8}
+        disabled={ocupado}
       >
         <Text style={styles.buttonText}>
           {editandoId ? 'Actualizar Tarea' : '+ Agregar Tarea'}
@@ -113,7 +127,11 @@ export default function FormularioTarea({
       </TouchableOpacity>
 
       {editandoId && (
-        <TouchableOpacity style={styles.buttonCancelar} onPress={cancelarEdicion}>
+        <TouchableOpacity
+          style={styles.buttonCancelar}
+          onPress={cancelarEdicion}
+          disabled={ocupado}
+        >
           <Text style={styles.buttonCancelarText}>Cancelar edición</Text>
         </TouchableOpacity>
       )}
